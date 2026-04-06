@@ -1,0 +1,153 @@
+# Customer Success FTE - Root Git Ignore
+
+# ============================================================================
+# SECRETS & CREDENTIALS (CRITICAL - DO NOT COMMIT)
+# ============================================================================
+# Google OAuth credentials
+client_secret_*.json
+credentials.json
+gmail_credentials.json
+token.json
+token.pickle
+*.pickle
+*.pem
+*.key
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# API Keys
+*_api_key.txt
+*_secret.txt
+
+# ============================================================================
+# Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+.tox/
+coverage.xml
+test-results/
+results/
+
+# ============================================================================
+# Node.js & Frontend
+# ============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# Next.js
+.next/
+out/
+.vercel
+
+# ============================================================================
+# Database
+# ============================================================================
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# ============================================================================
+# Docker & Kubernetes
+# ============================================================================
+docker-compose.override.yml
+k8s/secrets-generated.yaml
+k8s/*.secret.yaml
+
+# ============================================================================
+# Logs
+# ============================================================================
+*.log
+logs/
+*.out
+
+# ============================================================================
+# OS
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# ============================================================================
+# IDE
+# ============================================================================
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# ============================================================================
+# Temporary files
+# ============================================================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ============================================================================
+# Build artifacts
+# ============================================================================
+*.tar.gz
+*.zip
+*.rar
+
+# ============================================================================
+# Keep these files (exceptions)
+# ============================================================================
+!.env.example
+!production/k8s/secrets.yaml

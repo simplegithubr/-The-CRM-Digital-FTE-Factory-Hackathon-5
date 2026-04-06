@@ -1,0 +1,166 @@
+# Customer Success FTE - API Deployment
+# Kubernetes deployment for FastAPI service
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fte-api
+  namespace: customer-success-fte
+  labels:
+    app: customer-success-fte
+    component: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: customer-success-fte
+      component: api
+  template:
+    metadata:
+      labels:
+        app: customer-success-fte
+        component: api
+    spec:
+      containers:
+      - name: api
+        image: customer-success-fte:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+
+        env:
+        # From ConfigMap
+        - name: POSTGRES_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: POSTGRES_HOST
+        - name: POSTGRES_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: POSTGRES_PORT
+        - name: POSTGRES_DB
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: POSTGRES_DB
+        - name: POSTGRES_USER
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: POSTGRES_USER
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: KAFKA_BOOTSTRAP_SERVERS
+        - name: SUPPORT_EMAIL
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: SUPPORT_EMAIL
+        - name: CORS_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: CORS_ORIGINS
+        - name: DEBUG
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: DEBUG
+        - name: TWILIO_WHATSAPP_NUMBER
+          valueFrom:
+            configMapKeyRef:
+              name: fte-config
+              key: TWILIO_WHATSAPP_NUMBER
+
+        # From Secrets
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: fte-secrets
+              key: POSTGRES_PASSWORD
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: fte-secrets
+              key: OPENAI_API_KEY
+        - name: TWILIO_ACCOUNT_SID
+          valueFrom:
+            secretKeyRef:
+              name: fte-secrets
+              key: TWILIO_ACCOUNT_SID
+        - name: TWILIO_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: fte-secrets
+              key: TWILIO_AUTH_TOKEN
+
+        command: ["uvicorn"]
+        args:
+          - "api.main:app"
+          - "--host"
+          - "0.0.0.0"
+          - "--port"
+          - "8000"
+          - "--workers"
+          - "4"
+
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+
+        volumeMounts:
+        - name: gmail-credentials
+          mountPath: /app/credentials
+          readOnly: true
+
+      volumes:
+      - name: gmail-credentials
+        secret:
+          secretName: fte-secrets
+          items:
+          - key: GMAIL_CREDENTIALS_JSON
+            path: gmail_credentials.json
+
+      restartPolicy: Always
+
+      # Pod disruption budget for high availability
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: component
+                  operator: In
+                  values:
+                  - api
+              topologyKey: kubernetes.io/hostname

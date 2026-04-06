@@ -1,0 +1,10 @@
+# Customer Success FTE - Kubernetes Namespace
+# Dedicated namespace for the application
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: customer-success-fte
+  labels:
+    app: customer-success-fte
+    environment: production

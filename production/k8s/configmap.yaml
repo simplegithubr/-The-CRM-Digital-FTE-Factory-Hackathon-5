@@ -1,0 +1,40 @@
+# Customer Success FTE - Kubernetes ConfigMap
+# Non-sensitive configuration
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fte-config
+  namespace: customer-success-fte
+  labels:
+    app: customer-success-fte
+data:
+  # Database Configuration
+  POSTGRES_HOST: "postgres-service"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "fte_db"
+  POSTGRES_USER: "postgres"
+
+  # Kafka Configuration
+  KAFKA_BOOTSTRAP_SERVERS: "kafka-service:9092"
+
+  # Application Configuration
+  SUPPORT_EMAIL: "support@techflow.com"
+  CORS_ORIGINS: "https://techflow.com,https://www.techflow.com"
+  DEBUG: "false"
+
+  # Channel Configuration
+  GMAIL_ENABLED: "true"
+  WHATSAPP_ENABLED: "true"
+  WEBFORM_ENABLED: "true"
+
+  # Twilio Configuration
+  TWILIO_WHATSAPP_NUMBER: "whatsapp:+14155238886"
+
+  # Worker Configuration
+  WORKER_CONCURRENCY: "10"
+  METRICS_FLUSH_INTERVAL: "300"
+
+  # Logging
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"

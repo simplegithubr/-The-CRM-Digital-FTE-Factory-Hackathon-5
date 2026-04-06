@@ -1,0 +1,111 @@
+{
+  "tickets": [
+    {
+      "id": 1,
+      "channel": "email",
+      "customer_name": "Sarah Johnson",
+      "customer_email": "sarah.j@techstartup.com",
+      "subject": "How do I create recurring tasks?",
+      "message": "Hi TechFlow team, I am trying to set up weekly recurring tasks for my team standup meetings, but I cannot find the option. Could you please guide me?",
+      "priority": "medium",
+      "category": "how-to",
+      "sentiment": "neutral"
+    },
+    {
+      "id": 2,
+      "channel": "whatsapp",
+      "customer_name": "Mike Chen",
+      "customer_phone": "+1-555-0123",
+      "message": "hey! my timer is not working. i click start but nothing happens",
+      "priority": "high",
+      "category": "technical",
+      "sentiment": "frustrated"
+    },
+    {
+      "id": 3,
+      "channel": "webform",
+      "customer_name": "Emily Rodriguez",
+      "customer_email": "emily@designco.com",
+      "subject": "Pricing question for Enterprise plan",
+      "message": "We are a team of 50 designers. What would the Enterprise plan cost? Do you offer annual discounts?",
+      "priority": "high",
+      "category": "sales",
+      "sentiment": "positive"
+    },
+    {
+      "id": 4,
+      "channel": "email",
+      "customer_name": "David Park",
+      "customer_email": "david@marketingpro.com",
+      "subject": "Slack integration not syncing",
+      "message": "I connected TechFlow to Slack yesterday, but notifications are not coming through. The integration shows as Connected. What should I do?",
+      "priority": "medium",
+      "category": "technical",
+      "sentiment": "concerned"
+    },
+    {
+      "id": 5,
+      "channel": "whatsapp",
+      "customer_name": "Lisa Wang",
+      "customer_phone": "+1-555-0456",
+      "message": "can i export my time tracking data to excel?",
+      "priority": "low",
+      "category": "how-to",
+      "sentiment": "neutral"
+    },
+    {
+      "id": 6,
+      "channel": "webform",
+      "customer_name": "James Miller",
+      "customer_email": "james.m@consulting.com",
+      "subject": "Cannot invite team members",
+      "message": "I am on the Free plan trying to invite my 6th team member, but it is not letting me. Do I need to upgrade?",
+      "priority": "medium",
+      "category": "account",
+      "sentiment": "confused"
+    },
+    {
+      "id": 7,
+      "channel": "email",
+      "customer_name": "Rachel Green",
+      "customer_email": "rachel@startup.io",
+      "subject": "URGENT: All our data disappeared!",
+      "message": "HELP! I logged in this morning and ALL our projects and tasks are gone! This is critical - we have client deliverables due today!",
+      "priority": "critical",
+      "category": "technical",
+      "sentiment": "panicked"
+    },
+    {
+      "id": 8,
+      "channel": "whatsapp",
+      "customer_name": "Tom Anderson",
+      "customer_phone": "+1-555-0789",
+      "message": "love the app! just wondering if you have a dark mode?",
+      "priority": "low",
+      "category": "feature-request",
+      "sentiment": "positive"
+    },
+    {
+      "id": 9,
+      "channel": "webform",
+      "customer_name": "Nina Patel",
+      "customer_email": "nina@techcorp.com",
+      "subject": "GitHub integration setup help",
+      "message": "I am trying to connect our GitHub organization but getting an authorization error. Is there a guide?",
+      "priority": "medium",
+      "category": "how-to",
+      "sentiment": "neutral"
+    },
+    {
+      "id": 10,
+      "channel": "email",
+      "customer_name": "Chris Taylor",
+      "customer_email": "chris@agency.com",
+      "subject": "Billing issue - charged twice",
+      "message": "I was charged twice for my Pro subscription this month. Can you check and refund? Transaction IDs: TXN-12345 and TXN-12346",
+      "priority": "high",
+      "category": "billing",
+      "sentiment": "concerned"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# Customer Success FTE - Kubernetes Service
+# Internal service for API pods
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fte-api-service
+  namespace: customer-success-fte
+  labels:
+    app: customer-success-fte
+    component: api
+spec:
+  type: ClusterIP
+  selector:
+    app: customer-success-fte
+    component: api
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8000
+    protocol: TCP
+  sessionAffinity: None
+
+---
+# Service for metrics/monitoring (optional)
+apiVersion: v1
+kind: Service
+metadata:
+  name: fte-api-metrics
+  namespace: customer-success-fte
+  labels:
+    app: customer-success-fte
+    component: api
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8000"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  selector:
+    app: customer-success-fte
+    component: api
+  ports:
+  - name: metrics
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
